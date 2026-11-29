@@ -100,6 +100,17 @@ Ticket 5 vs 6 shows how to read DNS errors: **SERVFAIL** means the DNS server wa
 - **Removing the DNS forwarder wouldn't have broken anything.** Root hints would quietly take over, so I simulated a dead forwarder with root hints off and cleared the caches.
 - **A rollback looked done but a test still failed.** The saved config was restored but the running rules hadn't reloaded. Saved config is not running config: Apply, wait, then prove it from the user's side.
 
+## Screenshots
+
+| | |
+| --- | --- |
+| ![STAFF firewall rules in order](screenshots/09-staff-rules-in-order.png) | ![Live View showing blocked Remote Desktop attempts](screenshots/11-ticket2-live-view-rdp-blocked.png) |
+| The STAFF rules in order, built behind the temporary allow-all rule at the top, which was then disabled, tested and deleted | Ticket 2: Live View shows rule 4 blocking Remote Desktop to DC01, with TCP retries 1, 2, 4 and 8 seconds apart |
+| ![CLIENT01 ipconfig on the staff network](screenshots/06-client01-ipconfig-staffnet.png) | ![Configuration history diff](screenshots/16-ticket6-config-history-diff.png) |
+| `ipconfig /all` on CLIENT01: 192.168.60.100 from DC01 (DHCP server 192.168.50.10), so the relay works | Ticket 6: System → Configuration → History shows rule 2 disabled at 17:00:53 by root from the host PC |
+
+More in [`screenshots/`](screenshots/).
+
 ## What I'd add next
 
 - **Next lab:** connecting the domain to Microsoft Entra ID with hybrid identity, so CLIENT01 is managed by Intune as well as Group Policy
